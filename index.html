@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>바이브 코딩 특강 — 사전 학습 가이드</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Space+Mono:wght@400;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00e5ff;
+    --accent2: #7c3aed;
+    --accent3: #f59e0b;
+    --accent4: #10b981;
+    --danger: #ef4444;
+    --text: #e8eaf0;
+    --text-muted: #6b7280;
+    --text-dim: #9ca3af;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── 배경 그리드 패턴 ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── 헤더 히어로 ── */
+  .hero {
+    padding: 64px 0 48px;
+    text-align: center;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 4px 14px;
+    border-radius: 2px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: pulse-border 2s infinite;
+  }
+
+  @keyframes pulse-border {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0,229,255,0.3); }
+    50% { box-shadow: 0 0 0 6px rgba(0,229,255,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 10vw, 80px);
+    letter-spacing: 4px;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+
+  .hero-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 32px;
+    font-family: 'Space Mono', monospace;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    margin: 0 auto;
+    color: var(--text-dim);
+    font-size: 14px;
+    border-left: 2px solid var(--accent2);
+    padding-left: 16px;
+    text-align: left;
+  }
+
+  /* ── 목차 타임라인 ── */
+  .toc-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--accent);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+
+  .toc-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .toc-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    list-style: none;
+  }
+
+  .toc-list li a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+  }
+
+  .toc-list li a:hover {
+    background: rgba(0,229,255,0.05);
+    border-color: rgba(0,229,255,0.2);
+    color: var(--accent);
+  }
+
+  .toc-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(0,229,255,0.1);
+    padding: 2px 6px;
+    border-radius: 2px;
+    min-width: 28px;
+    text-align: center;
+  }
+
+  /* ── 섹션 카드 ── */
+  .section {
+    margin-bottom: 36px;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section:nth-child(1) { animation-delay: 0.05s; }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.15s; }
+  .section:nth-child(4) { animation-delay: 0.2s; }
+  .section:nth-child(5) { animation-delay: 0.25s; }
+  .section:nth-child(6) { animation-delay: 0.3s; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .section-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .card.cyan::before { background: linear-gradient(90deg, var(--accent), transparent); }
+  .card.purple::before { background: linear-gradient(90deg, var(--accent2), transparent); }
+  .card.amber::before { background: linear-gradient(90deg, var(--accent3), transparent); }
+  .card.green::before { background: linear-gradient(90deg, var(--accent4), transparent); }
+  .card.red::before { background: linear-gradient(90deg, var(--danger), transparent); }
+
+  /* ── 핵심 포인트 박스 ── */
+  .summary-box {
+    background: rgba(0,229,255,0.05);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    color: var(--accent);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .summary-box .icon { flex-shrink: 0; font-size: 16px; margin-top: 1px; }
+
+  /* ── 개념 태그 블록 ── */
+  .concept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .concept-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    transition: border-color 0.2s;
+  }
+
+  .concept-card:hover { border-color: rgba(0,229,255,0.3); }
+
+  .concept-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .concept-word {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 4px;
+  }
+
+  .concept-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── 스텝 리스트 ── */
+  .steps {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 14px;
+    background: var(--surface2);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    transition: border-color 0.2s;
+  }
+
+  .steps li:hover { border-color: rgba(255,255,255,0.15); }
+
+  .step-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,229,255,0.1);
+    border-radius: 4px;
+    padding: 2px 8px;
+    min-width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .steps li strong { color: #fff; }
+  .steps li .note { font-size: 12px; color: var(--text-muted); display: block; margin-top: 2px; }
+
+  /* ── 경고 박스 ── */
+  .warn-box {
+    background: rgba(239,68,68,0.07);
+    border: 1px solid rgba(239,68,68,0.3);
+    border-left: 3px solid var(--danger);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #fca5a5;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .warn-box .icon { flex-shrink: 0; font-size: 16px; }
+
+  /* ── 팁 박스 ── */
+  .tip-box {
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-left: 3px solid var(--accent3);
+    border-radius: 4px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #fde68a;
+    margin: 16px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .tip-box .icon { flex-shrink: 0; font-size: 16px; }
+
+  /* ── 코드 인라인 ── */
+  code {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    background: rgba(0,229,255,0.1);
+    color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 3px;
+  }
+
+  /* ── 흐름도 박스 ── */
+  .flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .flow-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: var(--text);
+    text-align: center;
+    min-width: 90px;
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── 비교 테이블 ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    margin: 16px 0;
+  }
+
+  .compare-table th {
+    background: rgba(0,229,255,0.08);
+    color: var(--accent);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid rgba(0,229,255,0.2);
+  }
+
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child { color: #fff; font-weight: 500; }
+
+  /* ── 숙제 배너 ── */
+  .homework-banner {
+    background: linear-gradient(135deg, rgba(124,58,237,0.15) 0%, rgba(0,229,255,0.05) 100%);
+    border: 1px solid rgba(124,58,237,0.4);
+    border-radius: 8px;
+    padding: 28px 32px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .homework-banner::after {
+    content: '🏠';
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 64px;
+    opacity: 0.15;
+  }
+
+  .homework-banner h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 12px;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 1px;
+  }
+
+  .hw-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hw-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text);
+  }
+
+  .hw-check {
+    color: var(--accent4);
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── 구분선 ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* ── 태그 칩 ── */
+  .tag {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 1px;
+    margin: 2px;
+  }
+
+  .tag.cyan { background: rgba(0,229,255,0.1); color: var(--accent); border: 1px solid rgba(0,229,255,0.2); }
+  .tag.amber { background: rgba(245,158,11,0.1); color: var(--accent3); border: 1px solid rgba(245,158,11,0.2); }
+  .tag.green { background: rgba(16,185,129,0.1); color: var(--accent4); border: 1px solid rgba(16,185,129,0.2); }
+  .tag.red { background: rgba(239,68,68,0.1); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+
+  /* ── 푸터 ── */
+  .footer {
+    text-align: center;
+    padding: 40px 0 20px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 2px;
+    border-top: 1px solid var(--border);
+  }
+
+  p { margin-bottom: 10px; color: var(--text-dim); font-size: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- ── 히어로 ── -->
+  <div class="hero">
+    <div class="hero-badge">SAINTU AI COMMUNITY · 2025.05.22</div>
+    <h1>VIBE CODING</h1>
+    <div class="hero-sub">사전 학습 가이드 — 특강 전 필독</div>
+    <p class="hero-desc">
+      이 문서는 바이브 코딩 특강 영상을 더 잘 이해하기 위한 <strong style="color:#fff;">사전 개념 정리 노트</strong>입니다.
+      강의 전에 한 번 읽고 들어가시면 흐름이 훨씬 잘 잡힙니다.
+    </p>
+  </div>
+
+  <!-- ── 목차 ── -->
+  <div class="toc-wrap">
+    <div class="toc-title">// 목차 — 강의 구성 흐름</div>
+    <ul class="toc-list">
+      <li><a href="#ch1"><span class="toc-num">01</span> 바이브 코딩이란?</a></li>
+      <li><a href="#ch2"><span class="toc-num">02</span> 오늘 만들 것 & 설계 마인드셋</a></li>
+      <li><a href="#ch3"><span class="toc-num">03</span> 사전 준비 & 환경 설치</a></li>
+      <li><a href="#ch4"><span class="toc-num">04</span> 실전 시연 — 티키타카 흐름</a></li>
+      <li><a href="#ch5"><span class="toc-num">05</span> 자동화 등록 (스케줄러)</a></li>
+      <li><a href="#ch6"><span class="toc-num">06</span> 보안 & 핵심 Q&A</a></li>
+    </ul>
+  </div>
+
+  <!-- ── CH1: 바이브 코딩이란? ── -->
+  <div class="section" id="ch1">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(0,229,255,0.1);">💻</div>
+      <div>
+        <div class="section-num">CHAPTER 01</div>
+        <div class="section-title">바이브 코딩이란?</div>
+      </div>
+    </div>
+
+    <div class="card cyan">
+      <div class="summary-box">
+        <span class="icon">💡</span>
+        <span>AI와 대화하듯 말로만 지시해서 프로그램을 만드는 방식 — 코드 한 줄 안 써도 됩니다.</span>
+      </div>
+
+      <div class="concept-grid">
+        <div class="concept-card" style="border-color:rgba(0,229,255,0.25);position:relative;">
+          <div class="concept-label">ORIGIN</div>
+          <div class="concept-word">바이브 코딩</div>
+          <div class="concept-desc">
+            오픈AI 공동 창업자 안드레이 카파시(Andrej Karpathy)가 2025년 만든 신조어
+          </div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,229,255,0.15);display:flex;align-items:flex-start;gap:8px;">
+            <span style="color:var(--accent);font-size:14px;flex-shrink:0;">→</span>
+            <div>
+              <span style="display:inline-block;font-family:'Space Mono',monospace;font-size:9px;background:linear-gradient(90deg,#7c3aed,#00e5ff);color:#fff;padding:2px 8px;border-radius:2px;letter-spacing:1px;margin-bottom:4px;">🔥 최신 소식</span>
+              <div style="font-size:12px;color:#fff;font-weight:600;line-height:1.5;">카파시, 앤트로픽(Anthropic) 합류!</div>
+              <div style="font-size:11px;color:var(--text-muted);line-height:1.5;">바이브 코딩 창시자가 Claude를 만드는 앤트로픽에 합류 — 바이브 코딩의 중심이 Claude임을 더욱 공고히 하는 상징적 사건</div>
+            </div>
+          </div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">MEANING</div>
+          <div class="concept-word">AI에게 일 시키기</div>
+          <div class="concept-desc">내가 직접 코드를 타이핑하는 게 아니라, AI와 대화로 결과물을 만드는 방식</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">LANGUAGE</div>
+          <div class="concept-word">한국어로 OK</div>
+          <div class="concept-desc">AI(LLM)가 한국어 → 영어 → 코드 순서로 자동 번역해줌. 우리는 한국말만 하면 됨</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">OUR ROLE</div>
+          <div class="concept-word">설계자</div>
+          <div class="concept-desc">키보드 타이핑은 AI에게 위임. 우리는 <strong style="color:#fff;">뭘 만들지</strong>만 설계하면 됨</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <span class="icon">⚠️</span>
+        <span>
+          <strong style="color:#fff;">"바이브 코딩 알려주세요"는 잘못된 접근.</strong>
+          기업·기관 어디서든 강사가 받는 첫 질문인데, 이게 안 됩니다.
+          <strong style="color:#fff;">"이런 걸 만들고 싶어요"</strong>가 먼저입니다.
+          구체적인 결과물이 있어야 AI도, 강사도 도와줄 수 있습니다.
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CH2: 오늘 만들 것 ── -->
+  <div class="section" id="ch2">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(124,58,237,0.1);">🎯</div>
+      <div>
+        <div class="section-num">CHAPTER 02</div>
+        <div class="section-title">오늘 만들 것 & 설계 마인드셋</div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="summary-box" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.3);color:#a78bfa;">
+        <span class="icon">🗂️</span>
+        <span>매일 아침 9시, AI 최신 뉴스가 자동으로 내 노션(Notion)에 정리되어 도착하는 자동화 시스템</span>
+      </div>
+
+      <p><strong style="color:#fff;">오늘 완성 목표:</strong> 코드 한 줄 없이, 한글로만 지시해서 아래 시스템을 만드는 것</p>
+
+      <div class="flow" style="margin: 20px 0;">
+        <div class="flow-item">🌐<br>AI 뉴스 웹 검색</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">🔍<br>8~10개 필터링</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">🌏<br>한국어 번역</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">📋<br>노션 자동 저장</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-item">🔁<br>매일 9시 반복</div>
+      </div>
+
+      <p style="margin-top:4px;">노션 페이지에 쌓이는 내용: <span class="tag cyan">대표 이미지</span> <span class="tag cyan">제목</span> <span class="tag cyan">요약</span> <span class="tag cyan">핵심 포인트</span> <span class="tag cyan">출처 URL</span> <span class="tag cyan">매체명·날짜</span></p>
+      <p>→ 블로그·SNS 글감으로 바로 사용 가능한 분량으로 구성</p>
+
+      <hr class="divider" style="margin:20px 0;">
+
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">🧠 바이브 코딩 핵심 설계 원칙 2가지</strong></p>
+
+      <div class="concept-grid">
+        <div class="concept-card" style="border-color:rgba(124,58,237,0.3);">
+          <div class="concept-label" style="color:#a78bfa;">RULE 01</div>
+          <div class="concept-word">결과물을 먼저 픽스</div>
+          <div class="concept-desc">어떤 모양으로 나올지, 어떤 순서로 동작할지 머릿속에 그린 뒤 AI에게 지시. 막연한 요청은 AI도 못 만듦</div>
+        </div>
+        <div class="concept-card" style="border-color:rgba(124,58,237,0.3);">
+          <div class="concept-label" style="color:#a78bfa;">RULE 02</div>
+          <div class="concept-word">맥락(Context)이 전부</div>
+          <div class="concept-desc">AI에게 목적·동작 순서·결과 형태를 단계별로 충분히 설명한 뒤 만들게 함. 한 번에 모든 걸 던지면 버그 폭탄</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CH3: 사전 준비 ── -->
+  <div class="section" id="ch3">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(245,158,11,0.1);">⚙️</div>
+      <div>
+        <div class="section-num">CHAPTER 03</div>
+        <div class="section-title">사전 준비 & 환경 설치</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="summary-box" style="background:rgba(245,158,11,0.07);border-color:rgba(245,158,11,0.25);color:#fde68a;">
+        <span class="icon">🔧</span>
+        <span>강의 따라하려면 4가지를 미리 설치·준비해야 합니다. 모르는 용어도 괜찮아요 — 그냥 설치만 되면 됩니다.</span>
+      </div>
+
+      <!-- 용어 먼저 -->
+      <p style="margin-bottom:14px;"><strong style="color:#fff;">🔑 낯선 용어 미리 알기</strong></p>
+      <div class="concept-grid" style="margin-bottom:20px;">
+        <div class="concept-card">
+          <div class="concept-label">TERM</div>
+          <div class="concept-word">파이썬 (Python)</div>
+          <div class="concept-desc">프로그래밍 언어의 일종. AI 자동화 도구 만들 때 가장 많이 씀. 내용은 몰라도 됨 — 그냥 설치만</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">TERM</div>
+          <div class="concept-word">Git</div>
+          <div class="concept-desc">코드 버전 관리 도구. Claude Code가 작동하려면 필수. 역시 내용 몰라도 됨</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">TERM</div>
+          <div class="concept-word">Claude Code</div>
+          <div class="concept-desc">AI가 직접 코딩해주는 데스크탑 앱. 오늘 핵심 도구. 채팅 + 코드 + 코워크 기능 포함</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">TERM</div>
+          <div class="concept-word">노션 Integration</div>
+          <div class="concept-desc">노션(Notion)과 외부 프로그램을 연결하는 설정. API 키(비밀 접속 열쇠) 발급 필요</div>
+        </div>
+      </div>
+
+      <!-- 설치 순서 -->
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">📦 설치 순서 (4단계)</strong></p>
+      <ul class="steps">
+        <li>
+          <span class="step-num">01</span>
+          <div>
+            <strong>파이썬 설치</strong> — python.org 접속 → Download → Windows 64bit 인스톨러
+            <span class="note">⚠️ 설치 시 <code>Add to PATH</code> 체크박스 반드시 클릭! 안 하면 나중에 인식 안 됨</span>
+            <span class="note">최신 버전보다 한 단계 아래 버전이 더 안정적 (호환성 이슈 예방)</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">02</span>
+          <div>
+            <strong>Git 설치</strong> — git-scm.com 접속 → 내 OS에 맞는 Setup 파일 다운로드
+            <span class="note">Claude Code 실행에 필수 전제 조건. 없으면 Claude Code 안 켜짐</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">03</span>
+          <div>
+            <strong>Claude Code 데스크탑 앱 설치</strong> — claude.ai에서 Desktop App 다운로드
+            <span class="note">설치 후 앱 안에 채팅 / 코워크(Cowork) / 코드(Code) 탭이 생김 → 오늘은 <code>Code</code> 탭 사용</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num">04</span>
+          <div>
+            <strong>노션 Integration 키 발급</strong> — notion.so/my-integrations 접속 → 새 연결 생성
+            <span class="note">생성 후 비밀 토큰(Secret Token)이 <code>ntn_</code> 으로 시작하면 정상. 꼭 복사해두기</span>
+            <span class="note">노션 페이지 만든 뒤 점 3개(···) → 연결 → 방금 만든 Integration 연결 클릭해야 최종 연동 완료</span>
+          </div>
+        </li>
+      </ul>
+
+      <div class="tip-box" style="margin-top:16px;">
+        <span class="icon">💡</span>
+        <span>설치 중 에러가 나면 당황하지 말고, 에러 화면 <strong style="color:#fff;">캡처 → AI 채팅창에 붙여넣기</strong>하세요. AI가 그림을 읽고(멀티모달) 해결 방법을 알려줍니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CH4: 실전 시연 ── -->
+  <div class="section" id="ch4">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(16,185,129,0.1);">🔄</div>
+      <div>
+        <div class="section-num">CHAPTER 04</div>
+        <div class="section-title">실전 시연 — 티키타카 수정 흐름</div>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="summary-box" style="background:rgba(16,185,129,0.07);border-color:rgba(16,185,129,0.25);color:#6ee7b7;">
+        <span class="icon">🎬</span>
+        <span>강의는 "한 번에 완성"이 아니라 실수→수정→재시도 과정을 그대로 보여줍니다. 이게 실제 바이브 코딩입니다.</span>
+      </div>
+
+      <!-- Claude Code 첫 세팅 -->
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">🖥️ Claude Code 첫 세팅 꿀팁</strong></p>
+      <ul class="steps" style="margin-bottom:20px;">
+        <li>
+          <span class="step-num" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">①</span>
+          <div>
+            <strong>작업 폴더 만들기</strong> — 바탕화면 or C드라이브에 새 폴더 생성 (예: <code>AI뉴스브리핑</code>)
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">②</span>
+          <div>
+            <strong>Claude Code 설정 → 권한 우회 모두 허용</strong> ON
+            <span class="note">이걸 안 켜면 AI가 뭔가 할 때마다 일일이 승인을 눌러야 해서 엄청 느려짐</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">③</span>
+          <div>
+            <strong>폴더 열기 → "신뢰" 클릭</strong> — 내 PC 폴더니까 당연히 신뢰해도 됨
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(16,185,129,0.1);color:#6ee7b7;">④</span>
+          <div>
+            <strong>편집 수락 모드 / 권한 건너뛰기</strong> ON
+            <span class="note">AI가 파일 생성·수정·패키지 설치 등을 자동으로 처리하게 됨</span>
+          </div>
+        </li>
+      </ul>
+
+      <!-- 프롬프트 2단계 -->
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">📝 프롬프트 2단계 구조 (핵심!)</strong></p>
+
+      <div class="concept-grid" style="margin-bottom:16px;">
+        <div class="concept-card" style="border-color:rgba(16,185,129,0.3);">
+          <div class="concept-label" style="color:#6ee7b7;">STEP 1 — 맥락 전달</div>
+          <div class="concept-word">설명만 하기</div>
+          <div class="concept-desc">
+            뭘 만들지, 목적, 동작 순서, 결과 형태, 보안 방식을 충분히 설명한 뒤<br>
+            <strong style="color:#ef4444;">"지금 바로 만들지 마. 이해했는지만 답해."</strong>
+          </div>
+        </div>
+        <div class="concept-card" style="border-color:rgba(16,185,129,0.3);">
+          <div class="concept-label" style="color:#6ee7b7;">STEP 2 — 제작 지시</div>
+          <div class="concept-word">만들어줘</div>
+          <div class="concept-desc">
+            AI가 이해 확인 후, 추가 제약사항 (EMV 파일 사용, 실행 방법 한국어 정리 등)과 함께 <strong style="color:#fff;">"이제 만들어줘"</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <span class="icon">🚫</span>
+        <span>AI에게 첫 메시지에 바로 "만들어줘" 하면 안 됩니다. 맥락 없이 만들면 버그가 엄청나게 쏟아져서, 고치는 데 더 오래 걸립니다.</span>
+      </div>
+
+      <!-- 실전 에러 흐름 -->
+      <hr class="divider" style="margin:20px 0;">
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">🔧 강의 실제 수정 과정 — 이렇게 발전했습니다</strong></p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>시도</th>
+            <th>문제</th>
+            <th>해결책</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1차 생성</td>
+            <td>노션에 번역 없이 영어 그대로 저장됨</td>
+            <td>"한국어로 번역해서 기록하도록 수정해줘" 요청</td>
+          </tr>
+          <tr>
+            <td>구글 무료 번역 적용</td>
+            <td>번역체가 너무 딱딱함 (블로그 글감 불가)</td>
+            <td>LLM 번역으로 교체 요청 → Claude API 선택</td>
+          </tr>
+          <tr>
+            <td>Claude API 적용</td>
+            <td>529 에러 (서버 과부하) — 번역이 됐다 안 됐다 반복</td>
+            <td>에러 메시지 긁어서 붙여넣기 → AI가 자동 재시도 5회로 수정</td>
+          </tr>
+          <tr>
+            <td>재시도 로직 적용</td>
+            <td>여전히 불안정 (일부 뉴스만 번역됨)</td>
+            <td>ChatGPT API (OpenAI)로 번역 모듈 교체</td>
+          </tr>
+          <tr>
+            <td>OpenAI API 적용</td>
+            <td>로그(실행 기록) 파일이 날짜명이라 덮어써짐 + 한글 깨짐</td>
+            <td>"실행마다 쌓이도록 수정 + UTF-8 인코딩 추가"</td>
+          </tr>
+          <tr>
+            <td><strong style="color:#10b981;">최종 완성</strong></td>
+            <td>—</td>
+            <td>매일 자동으로 한국어 뉴스가 노션에 누적 저장 ✅</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <span class="icon">💡</span>
+        <span>에러가 나면 <strong style="color:#fff;">그냥 에러 메시지를 복사해서 AI 채팅창에 붙여넣기</strong>. AI가 원인 파악하고 자동 수정합니다. 해석할 필요 없어요.</span>
+      </div>
+
+      <!-- .env 설명 -->
+      <hr class="divider" style="margin:20px 0;">
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">🔐 .env 파일이란? (비밀 메모장)</strong></p>
+      <div class="concept-grid">
+        <div class="concept-card">
+          <div class="concept-label">WHAT</div>
+          <div class="concept-word">.env 파일</div>
+          <div class="concept-desc">환경변수(Environment Variable) 파일. 비밀번호·API 키 등 민감 정보를 저장하는 약속된 파일</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">HOW</div>
+          <div class="concept-word">만드는 법</div>
+          <div class="concept-desc">AI가 만들어주는 <code>.env.example</code> 파일에 내 키 값 입력 후, 파일명에서 <code>.example</code>만 지우면 자동 암호화</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">INSIDE</div>
+          <div class="concept-word">들어가는 것들</div>
+          <div class="concept-desc">노션 토큰, OpenAI API 키, Claude API 키 등. 노션 토큰은 <code>ntn_</code>으로 시작, 페이지 ID는 URL에서 복사</div>
+        </div>
+        <div class="concept-card">
+          <div class="concept-label">WHY SAFE</div>
+          <div class="concept-word">왜 안전한가</div>
+          <div class="concept-desc">내 PC 안에만 있고 외부로 올라가지 않음. AI 채팅창에 직접 붙여넣는 것과 완전히 다름</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CH5: 자동화 ── -->
+  <div class="section" id="ch5">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(124,58,237,0.1);">🕘</div>
+      <div>
+        <div class="section-num">CHAPTER 05</div>
+        <div class="section-title">자동화 등록 — 스케줄러</div>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="summary-box" style="background:rgba(124,58,237,0.08);border-color:rgba(124,58,237,0.3);color:#a78bfa;">
+        <span class="icon">⏰</span>
+        <span>앱을 만들었으면, 이제 매일 알아서 돌아가도록 자동 예약을 걸어야 합니다.</span>
+      </div>
+
+      <p style="margin-bottom:16px;"><strong style="color:#fff;">두 가지 방법 중 선택</strong></p>
+
+      <table class="compare-table" style="margin-bottom:20px;">
+        <thead>
+          <tr>
+            <th>방법</th>
+            <th>조건</th>
+            <th>특징</th>
+            <th>난이도</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude Code 루틴스 (Routines)</td>
+            <td>컴퓨터가 켜져 있을 때만</td>
+            <td>Claude Code 앱 내에서 설정. 폴더 선택 + 시간 지정만 하면 됨</td>
+            <td><span class="tag green">초급</span></td>
+          </tr>
+          <tr>
+            <td>Windows 작업 스케줄러</td>
+            <td>컴퓨터가 켜져 있을 때만</td>
+            <td>AI에게 "작업 스케줄러 만들어줘" 요청 → 스크립트 생성 → PowerShell에 붙여넣기</td>
+            <td><span class="tag green">초급</span></td>
+          </tr>
+          <tr>
+            <td>원격 자동화 (GitHub Actions 등)</td>
+            <td>컴퓨터 꺼져 있어도 OK</td>
+            <td>GitHub 연동 필요. 난이도 높아서 입문자는 당장 안 해도 됨</td>
+            <td><span class="tag amber">중급</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-bottom:12px;"><strong style="color:#fff;">📌 루틴스 등록 순서 (권장)</strong></p>
+      <ul class="steps">
+        <li>
+          <span class="step-num" style="background:rgba(124,58,237,0.1);color:#a78bfa;">①</span>
+          <div>Claude Code → <code>Routines</code> 탭 → <code>새 루틴</code> → <strong>로컬</strong> 선택</div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(124,58,237,0.1);color:#a78bfa;">②</span>
+          <div>
+            지침 입력: <code>AI뉴스브리핑 폴더로 이동해서 python main.py를 실행해줘</code>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(124,58,237,0.1);color:#a78bfa;">③</span>
+          <div>이름 입력 → 일정(매일 오전 9시 등) 선택 → 만들기</div>
+        </li>
+      </ul>
+
+      <div class="tip-box" style="margin-top:16px;">
+        <span class="icon">💡</span>
+        <span>맥(Mac) 사용자는 <strong style="color:#fff;">크론(Cron)</strong>이라는 기능을 사용. Claude Code에서 맥용으로 물어보면 맥에 맞게 알려줍니다.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── CH6: 보안 & Q&A ── -->
+  <div class="section" id="ch6">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(239,68,68,0.1);">🔒</div>
+      <div>
+        <div class="section-num">CHAPTER 06</div>
+        <div class="section-title">보안 필수 상식 & 핵심 Q&A</div>
+      </div>
+    </div>
+
+    <div class="card red">
+      <div class="summary-box" style="background:rgba(239,68,68,0.07);border-color:rgba(239,68,68,0.3);color:#fca5a5;">
+        <span class="icon">🛡️</span>
+        <span>바이브 코딩을 시작하기 전에 보안 상식은 반드시 알아야 합니다. 실수하면 내 키가 유출됩니다.</span>
+      </div>
+
+      <p style="margin-bottom:14px;"><strong style="color:#fff;">🚨 절대 하지 말아야 할 것</strong></p>
+
+      <ul class="steps" style="margin-bottom:20px;">
+        <li>
+          <span class="step-num" style="background:rgba(239,68,68,0.1);color:#fca5a5;">❌</span>
+          <div>
+            <strong>AI 채팅창에 API 키 직접 입력</strong> — AI 서버로 전송되는 순간 유출. 이미 줬으면 즉시 재발급
+            <span class="note">노션 토큰, Claude API 키, OpenAI API 키, 계좌번호, 전화번호 모두 해당</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(239,68,68,0.1);color:#fca5a5;">❌</span>
+          <div>
+            <strong>코드 안에 키 값 직접 작성</strong> — 코드 공유 시 키가 함께 유출됨
+            <span class="note">반드시 <code>.env</code> 파일에 넣고, 코드에서는 그 파일을 읽어오게 설정</span>
+          </div>
+        </li>
+        <li>
+          <span class="step-num" style="background:rgba(239,68,68,0.1);color:#fca5a5;">❌</span>
+          <div>
+            <strong>.env 파일을 GitHub 등 외부에 올리기</strong> — 즉시 유출
+            <span class="note">AI가 자동으로 .gitignore에 추가해주지만, 직접 확인 습관 필요</span>
+          </div>
+        </li>
+      </ul>
+
+      <hr class="divider" style="margin:20px 0;">
+      <p style="margin-bottom:14px;"><strong style="color:#fff;">💬 강의 중 나온 주요 Q&A</strong></p>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>질문</th>
+            <th>강사 답변</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Claude Code vs 코워크(Cowork) 차이?</td>
+            <td><strong style="color:#fff;">Claude Code</strong> = AI가 직접 코딩해주는 것 (바이브 코딩 도구)<br><strong style="color:#fff;">코워크</strong> = 내 PC 파일·폴더를 읽어 실행해주는 것 (업무 자동화 도구)</td>
+          </tr>
+          <tr>
+            <td>네이버 뉴스 가져올 수 있나?</td>
+            <td>네이버는 폐쇄 생태계라 RSS로 한두 번은 가능하지만 곧 막힘. 사실상 불가</td>
+          </tr>
+          <tr>
+            <td>이게 되나 저게 되나 어떻게 알지?</td>
+            <td>Claude에게 <code>"○○ API 있어?"</code> 라고 물어보면 됨. API가 있으면 연동 가능</td>
+          </tr>
+          <tr>
+            <td>Claude 플랜은 Pro로 충분한가?</td>
+            <td>프로(Pro)로 시작, 토큰이 모자라면 맥스(Max)로 업그레이드</td>
+          </tr>
+          <tr>
+            <td>개인정보 걱정 — AI에 업로드 안전한가?</td>
+            <td>AI에 업로드하는 순간 서버로 전송됨. 개인정보는 ChatGPT 임시 채팅 사용 권장</td>
+          </tr>
+          <tr>
+            <td>Claude Artifact는 바이브 코딩인가?</td>
+            <td>Artifact는 인포그래픽 등 디자인 결과물. 바이브 코딩과는 다른 결</td>
+          </tr>
+          <tr>
+            <td>Claude Codex는?</td>
+            <td>OpenAI Codex가 Claude Code를 따라잡으려는 중. 기능은 비슷해짐. 둘 다 써봐도 됨</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ── 숙제 배너 ── -->
+  <div class="homework-banner" id="hw">
+    <h3>// 강사 숙제 공지</h3>
+    <p style="color:#c4b5fd;margin-bottom:16px;">강의 후 3일 안에 직접 만들어서 카페에 인증하세요!</p>
+    <ul class="hw-list">
+      <li>
+        <span class="hw-check">✅</span>
+        <span>파이썬 + Git + Claude Code 데스크탑 앱 설치 완료</span>
+      </li>
+      <li>
+        <span class="hw-check">✅</span>
+        <span>노션 Integration 키 발급 + 노션 페이지 연결</span>
+      </li>
+      <li>
+        <span class="hw-check">✅</span>
+        <span>AI 뉴스 브리핑 자동화 앱 실행 → 노션 페이지에 뉴스 쌓인 것 캡처</span>
+      </li>
+      <li>
+        <span class="hw-check">✅</span>
+        <span>작업 폴더 안에 파일 생성된 것 캡처</span>
+      </li>
+      <li>
+        <span class="hw-check">✅</span>
+        <span>위 두 캡처 → 세인투 카페 성장 인증 게시판에 올리기</span>
+      </li>
+    </ul>
+    <p style="color:#7c3aed;font-size:12px;margin-top:16px;font-family:'Space Mono',monospace;">
+      * 숙제 인증자 대상으로 다음 레벨 — 원격 자동화 강의 예정
+    </p>
+  </div>
+
+  <!-- ── 푸터 ── -->
+  <div class="footer">
+    SAINTU AI COMMUNITY · VIBE CODING LECTURE SUMMARY · 2025.05.22<br>
+    <span style="color:#374151;">강의 원본 영상 + PDF는 강사 공유 파일 참고</span>
+  </div>
+
+</div>
+
+</body>
+</html>
